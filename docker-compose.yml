@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx_web_tf06
+    ports:
+      - "8000:80"
+    depends_on:
+      - cache
+
+  cache:
+    image: redis:alpine
+    container_name: redis_cache_tf06
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
+    driver: local
